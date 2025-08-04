@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Old School Barbershop - Agendamento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+        }
+        
+        .vintage-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-pattern {
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgwLDAsMCwwLjAyKSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3QgZmlsbD0idXJsKCNwYXR0ZXJuKSIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIvPjwvc3ZnPg==');
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .barber-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .calendar-day:hover:not(.disabled) {
+            background-color: #d1a054;
+            color: white;
+        }
+        
+        .time-slot:hover:not(.booked) {
+            background-color: #d1a054;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-amber-50">
+    <!-- Header -->
+    <header class="hero-pattern bg-amber-900 text-amber-50 py-6 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-cut text-3xl mr-3 text-amber-300"></i>
+                <h1 class="vintage-font text-3xl font-bold">OLD SCHOOL <span class="text-amber-300">BARBERSHOP</span></h1>
+            </div>
+            <nav class="hidden md:block">
+                <ul class="flex space-x-6">
+                    <li><a href="#" class="hover:text-amber-300 transition">Home</a></li>
+                    <li><a href="#services" class="hover:text-amber-300 transition">Serviços</a></li>
+                    <li><a href="#barbers" class="hover:text-amber-300 transition">Barbeiros</a></li>
+                    <li><a href="#booking" class="hover:text-amber-300 transition">Agendamento</a></li>
+                    <li><a href="#contact" class="hover:text-amber-300 transition">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-amber-800 text-white py-20 overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-40"></div>
+        <div class="container mx-auto px-4 relative z-10 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h2 class="vintage-font text-4xl md:text-5xl font-bold mb-4">ESTILO VINTAGE COM TOQUE MODERNO</h2>
+                <p class="text-lg mb-8">Na Old School Barbershop, combinamos técnicas tradicionais com os melhores produtos para oferecer a melhor experiência em cuidados masculinos.</p>
+                <a href="#booking" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 inline-flex items-center">
+                    Agende Agora <i class="fas fa-calendar-alt ml-2"></i>
+                </a>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <div class="w-64 h-64 md:w-80 md:h-80 bg-amber-700 rounded-full overflow-hidden border-4 border-amber-300 shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Barbeiro trabalhando" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-5 -right-5 bg-amber-900 text-white p-4 rounded-lg shadow-lg">
+                        <p class="font-bold">Desde 1985</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="vintage-font text-3xl font-bold text-center mb-12 text-amber-900">NOSSOS SERVIÇOS</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="img/images.jpg" alt="Corte de cabelo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="vintage-font text-xl font-bold mb-2 text-amber-900">Corte Clássico</h3>
+                        <p class="text-gray-600 mb-4">Corte de cabelo tradicional com tesoura e máquina, finalizado com toalha quente e produto de acabamento.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-amber-800">R$ 60,00</span>
+                            <span class="text-sm text-gray-500"><i class="fas fa-clock mr-1"></i> 40 min</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="img/images (1).jpg" alt="Barba" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="vintage-font text-xl font-bold mb-2 text-amber-900">Tratamento de Barba</h3>
+                        <p class="text-gray-600 mb-4">Aparo, modelagem, hidratação e finalização com óleo e cera para barba.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-amber-800">R$ 45,00</span>
+                            <span class="text-sm text-gray-500"><i class="fas fa-clock mr-1"></i> 30 min</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="img/download.jpg" alt="Pacote completo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="vintage-font text-xl font-bold mb-2 text-amber-900">Pacote Completo</h3>
+                        <p class="text-gray-600 mb-4">Corte de cabelo, tratamento de barba, massagem capilar e toalha quente.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-amber-800">R$ 90,00</span>
+                            <span class="text-sm text-gray-500"><i class="fas fa-clock mr-1"></i> 1h 15min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barbers Section -->
+    <section id="barbers" class="py-16 bg-amber-100">
+        <div class="container mx-auto px-4">
+            <h2 class="vintage-font text-3xl font-bold text-center mb-12 text-amber-900">NOSSOS BARBEIROS</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Barber 1 -->
+                <div class="barber-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1583864697784-a0efc8379f70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Barbeiro João" class="w-full h-full object-cover transition duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="vintage-font text-xl font-bold mb-1 text-amber-900">João Silva</h3>
+                        <p class="text-amber-700 mb-3">Mestre Barbeiro</p>
+                        <p class="text-gray-600 text-sm mb-4">Com mais de 20 anos de experiência, João domina todas as técnicas tradicionais de barbearia.</p>
+                        <div class="flex justify-center space-x-3">
+                            <a href="#" class="text-amber-700 hover:text-amber-900"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="text-amber-700 hover:text-amber-900"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Barber 2 -->
+                <div class="barber-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=761&q=80" alt="Barbeira Maria" class="w-full h-full object-cover transition duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="vintage-font text-xl font-bold mb-1 text-amber-900">Maria Oliveira</h3>
+                        <p class="text-amber-700 mb-3">Especialista em Estilos Modernos</p>
+                        <p class="text-gray-600 text-sm mb-4">Maria traz um toque contemporâneo aos cortes clássicos, perfeito para quem busca algo diferente.</p>
+                        <div class="flex justify-center space-x-3">
+                            <a href="#" class="text-amber-700 hover:text-amber-900"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="text-amber-700 hover:text-amber-900"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Barber 3 -->
+                <div class="barber-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Barbeiro Carlos" class="w-full h-full object-cover transition duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="vintage-font text-xl font-bold mb-1 text-amber-900">Carlos Mendes</h3>
+                        <p class="text-amber-700 mb-3">Especialista em Barba</p>
+                        <p class="text-gray-600 text-sm mb-4">Carlos transforma qualquer barba em uma obra de arte com suas técnicas precisas de modelagem.</p>
+                        <div class="flex justify-center space-x-3">
+                            <a href="#" class="text-amber-700 hover:text-amber-900"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="text-amber-700 hover:text-amber-900"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Barber 4 -->
+                <div class="barber-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80" alt="Barbeiro Pedro" class="w-full h-full object-cover transition duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="vintage-font text-xl font-bold mb-1 text-amber-900">Pedro Santos</h3>
+                        <p class="text-amber-700 mb-3">Aprendiz</p>
+                        <p class="text-gray-600 text-sm mb-4">Nosso mais novo talento, Pedro está aprendendo com os melhores para continuar a tradição.</p>
+                        <div class="flex justify-center space-x-3">
+                            <a href="#" class="text-amber-700 hover:text-amber-900"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="text-amber-700 hover:text-amber-900"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="vintage-font text-3xl font-bold text-center mb-12 text-amber-900">AGENDE SEU HORÁRIO</h2>
+            
+            <div class="max-w-4xl mx-auto bg-amber-50 rounded-xl shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <!-- Booking Form -->
+                    <div class="md:w-1/2 p-8">
+                        <h3 class="vintage-font text-2xl font-bold mb-6 text-amber-900">Preencha seus dados</h3>
+                        
+                        <form id="bookingForm" class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nome Completo</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-amber-500 focus:border-amber-500" required>
+                            </div>
+                            
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Telefone</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-amber-500 focus:border-amber-500" required>
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-amber-500 focus:border-amber-500" required>
+                            </div>
+                            
+                            <div>
+                                <label for="service" class="block text-sm font-medium text-gray-700 mb-1">Serviço</label>
+                                <select id="service" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-amber-500 focus:border-amber-500" required>
+                                    <option value="" disabled selected>Selecione um serviço</option>
+                                    <option value="Corte Clássico">Corte Clássico - R$ 60,00</option>
+                                    <option value="Tratamento de Barba">Tratamento de Barba - R$ 45,00</option>
+                                    <option value="Pacote Completo">Pacote Completo - R$ 90,00</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="barber" class="block text-sm font-medium text-gray-700 mb-1">Barbeiro</label>
+                                <select id="barber" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-amber-500 focus:border-amber-500" required>
+                                    <option value="" disabled selected>Prefiro qualquer barbeiro</option>
+                                    <option value="João Silva">João Silva</option>
+                                    <option value="Maria Oliveira">Maria Oliveira</option>
+                                    <option value="Carlos Mendes">Carlos Mendes</option>
+                                    <option value="Pedro Santos">Pedro Santos</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="notes" class="block text-sm font-medium text-gray-700 mb-1">Observações</label>
+                                <textarea id="notes" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-amber-500 focus:border-amber-500"></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Calendar and Time Selection -->
+                    <div class="md:w-1/2 bg-amber-800 text-white p-8">
+                        <h3 class="vintage-font text-2xl font-bold mb-6">Selecione a data e horário</h3>
+                        
+                        <!-- Calendar -->
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <button id="prevMonth" class="text-amber-200 hover:text-white">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <h4 id="currentMonth" class="vintage-font text-xl font-bold">Junho 2023</h4>
+                                <button id="nextMonth" class="text-amber-200 hover:text-white">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="grid grid-cols-7 gap-1 mb-2">
+                                <div class="text-center text-sm font-medium">D</div>
+                                <div class="text-center text-sm font-medium">S</div>
+                                <div class="text-center text-sm font-medium">T</div>
+                                <div class="text-center text-sm font-medium">Q</div>
+                                <div class="text-center text-sm font-medium">Q</div>
+                                <div class="text-center text-sm font-medium">S</div>
+                                <div class="text-center text-sm font-medium">S</div>
+                            </div>
+                            
+                            <div id="calendarDays" class="grid grid-cols-7 gap-1">
+                                <!-- Calendar days will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <!-- Time Slots -->
+                        <div>
+                            <h4 class="vintage-font text-lg font-bold mb-3">Horários disponíveis</h4>
+                            <div id="timeSlots" class="grid grid-cols-3 gap-2">
+                                <!-- Time slots will be populated by JavaScript -->
+                                <div class="time-slot bg-amber-700 hover:bg-amber-600 text-white text-center py-2 px-1 rounded cursor-pointer transition">09:00</div>
+                                <div class="time-slot bg-amber-700 hover:bg-amber-600 text-white text-center py-2 px-1 rounded cursor-pointer transition">09:30</div>
+                                <div class="time-slot booked bg-gray-500 text-gray-300 text-center py-2 px-1 rounded cursor-not-allowed">10:00</div>
+                                <div class="time-slot bg-amber-700 hover:bg-amber-600 text-white text-center py-2 px-1 rounded cursor-pointer transition">10:30</div>
+                                <div class="time-slot bg-amber-700 hover:bg-amber-600 text-white text-center py-2 px-1 rounded cursor-pointer transition">11:00</div>
+                                <div class="time-slot bg-amber-700 hover:bg-amber-600 text-white text-center py-2 px-1 rounded cursor-pointer transition">11:30</div>
+                            </div>
+                        </div>
+                        
+                        <button id="confirmBooking" class="w-full mt-6 bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                            Confirmar Agendamento
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-amber-100">
+        <div class="container mx-auto px-4">
+            <h2 class="vintage-font text-3xl font-bold text-center mb-12 text-amber-900">O QUE NOSSOS CLIENTES DIZEM</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Roberto Almeida</h4>
+                            <div class="flex text-amber-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Melhor barbearia da cidade! O João fez um trabalho incrível na minha barba. Ambiente vintage muito bem cuidado e atendimento impecável."</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="Cliente" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Marcos Oliveira</h4>
+                            <div class="flex text-amber-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Sempre que preciso renovar o visual, vou na Old School. A Maria tem um talento incrível para cortes modernos que ainda mantêm um ar clássico."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Cliente" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Carlos Mendonça</h4>
+                            <div class="flex text-amber-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"O tratamento de barba do Carlos é sensacional. Minha barba nunca esteve tão bem cuidada. Recomendo a todos os barbudos da cidade!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-amber-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div>
+                    <h2 class="vintage-font text-3xl font-bold mb-6">CONTATO</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-4 text-amber-300"></i>
+                            <div>
+                                <h4 class="font-bold">Endereço</h4>
+                                <p>Rua das Barbearias, 123<br>Centro, São Paulo - SP</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 mr-4 text-amber-300"></i>
+                            <div>
+                                <h4 class="font-bold">Telefone</h4>
+                                <p>(11) 1234-5678<br>(11) 98765-4321 (WhatsApp)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-4 text-amber-300"></i>
+                            <div>
+                                <h4 class="font-bold">Email</h4>
+                                <p>contato@oldschoolbarbershop.com.br</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-clock mt-1 mr-4 text-amber-300"></i>
+                            <div>
+                                <h4 class="font-bold">Horário de Funcionamento</h4>
+                                <p>Segunda a Sexta: 9h às 19h<br>Sábado: 9h às 17h<br>Domingo: Fechado</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-bold mb-3">Siga-nos</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-amber-700 flex items-center justify-center hover:bg-amber-600 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-amber-700 flex items-center justify-center hover:bg-amber-600 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-amber-700 flex items-center justify-center hover:bg-amber-600 transition">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Map -->
+                <div>
+                    <div class="h-full bg-gray-200 rounded-lg overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0754267452926!2d-46.65342658502217!3d-23.565734367638705!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1623862526925!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="min-h-[300px]"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-amber-900 text-amber-100 py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center">
+                        <i class="fas fa-cut text-2xl mr-2 text-amber-300"></i>
+                        <h3 class="vintage-font text-xl font-bold">OLD SCHOOL BARBERSHOP</h3>
+                    </div>
+                    <p class="text-sm mt-2">Tradição e qualidade desde 1985</p>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-sm">&copy; 2023 Old School Barbershop. Todos os direitos reservados.</p>
+                    <p class="text-xs mt-1">Desenvolvido com <i class="fas fa-heart text-red-400"></i> para amantes de bons cortes</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="vintage-font text-2xl font-bold text-amber-900">Confirmação de Agendamento</h3>
+                <button id="closeModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="bookingDetails" class="space-y-3 mb-6">
+                <!-- Booking details will be populated by JavaScript -->
+            </div>
+            
+            <div class="flex justify-end space-x-4">
+                <button id="cancelBooking" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 transition">
+                    Cancelar
+                </button>
+                <button id="confirmFinalBooking" class="px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Calendar functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Current date
+            let currentDate = new Date();
+            let currentMonth = currentDate.getMonth();
+            let currentYear = currentDate.getFullYear();
+            
+            // DOM Elements
+            const currentMonthElement = document.getElementById('currentMonth');
+            const calendarDaysElement = document.getElementById('calendarDays');
+            const prevMonthButton = document.getElementById('prevMonth');
+            const nextMonthButton = document.getElementById('nextMonth');
+            const timeSlotsElement = document.getElementById('timeSlots');
+            const confirmBookingButton = document.getElementById('confirmBooking');
+            const bookingForm = document.getElementById('bookingForm');
+            const bookingModal = document.getElementById('bookingModal');
+            const closeModalButton = document.getElementById('closeModal');
+            const cancelBookingButton = document.getElementById('cancelBooking');
+            const confirmFinalBookingButton = document.getElementById('confirmFinalBooking');
+            const bookingDetailsElement = document.getElementById('bookingDetails');
+            
+            // Month names
+            const monthNames = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", 
+                               "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+            
+            // Generate calendar
+            function generateCalendar(month, year) {
+                // Update current month display
+                currentMonthElement.textContent = `${monthNames[month]} ${year}`;
+                
+                // Clear previous calendar days
+                calendarDaysElement.innerHTML = '';
+                
+                // Get first day of month
+                const firstDay = new Date(year, month, 1).getDay();
+                
+                // Get days in month
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                
+                // Get days in previous month
+                const daysInPrevMonth = new Date(year, month, 0).getDate();
+                
+                // Previous month days
+                for (let i = firstDay - 1; i >= 0; i--) {
+                    const dayElement = document.createElement('div');
+                    dayElement.className = 'calendar-day disabled text-center py-1 text-gray-400';
+                    dayElement.textContent = daysInPrevMonth - i;
+                    calendarDaysElement.appendChild(dayElement);
+                }
+                
+                // Current month days
+                const today = new Date();
+                const isCurrentMonth = month === today.getMonth() && year === today.getFullYear();
+                
+                for (let i = 1; i <= daysInMonth; i++) {
+                    const dayElement = document.createElement('div');
+                    dayElement.className = 'calendar-day text-center py-1 cursor-pointer rounded';
+                    
+                    // Disable past days in current month
+                    if (isCurrentMonth && i < today.getDate()) {
+                        dayElement.classList.add('disabled', 'text-gray-400');
+                    } else {
+                        dayElement.classList.add('hover:bg-amber-700', 'hover:text-white');
+                        
+                        // Highlight today
+                        if (isCurrentMonth && i === today.getDate()) {
+                            dayElement.classList.add('bg-amber-600', 'text-white');
+                        }
+                    }
+                    
+                    dayElement.textContent = i;
+                    dayElement.dataset.day = i;
+                    dayElement.dataset.month = month;
+                    dayElement.dataset.year = year;
+                    
+                    dayElement.addEventListener('click', function() {
+                        if (!this.classList.contains('disabled')) {
+                            // Remove selected class from all days
+                            document.querySelectorAll('.calendar-day').forEach(day => {
+                                day.classList.remove('bg-amber-800', 'text-white');
+                            });
+                            
+                            // Add selected class to clicked day
+                            this.classList.add('bg-amber-800', 'text-white');
+                            
+                            // Update time slots (simulated)
+                            updateTimeSlots();
+                        }
+                    });
+                    
+                    calendarDaysElement.appendChild(dayElement);
+                }
+                
+                // Next month days to fill the grid
+                const totalCells = 42; // 6 rows x 7 days
+                const remainingCells = totalCells - (firstDay + daysInMonth);
+                
+                for (let i = 1; i <= remainingCells; i++) {
+                    const dayElement = document.createElement('div');
+                    dayElement.className = 'calendar-day disabled text-center py-1 text-gray-400';
+                    dayElement.textContent = i;
+                    calendarDaysElement.appendChild(dayElement);
+                }
+            }
+            
+            // Update time slots (simulated)
+            function updateTimeSlots() {
+                // In a real app, this would fetch available times from an API
+                const times = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00'];
+                
+                // Randomly book some slots for demo purposes
+                const bookedSlots = [];
+                for (let i = 0; i < 3; i++) {
+                    const randomIndex = Math.floor(Math.random() * times.length);
+                    if (!bookedSlots.includes(randomIndex)) {
+                        bookedSlots.push(randomIndex);
+                    }
+                }
+                
+                timeSlotsElement.innerHTML = '';
+                
+                times.forEach((time, index) => {
+                    const timeSlot = document.createElement('div');
+                    
+                    if (bookedSlots.includes(index)) {
+                        timeSlot.className = 'time-slot booked bg-gray-500 text-gray-300 text-center py-2 px-1 rounded cursor-not-allowed';
+                    } else {
+                        timeSlot.className = 'time-slot bg-amber-700 hover:bg-amber-600 text-white text-center py-2 px-1 rounded cursor-pointer transition';
+                        timeSlot.addEventListener('click', function() {
+                            // Remove selected class from all time slots
+                            document.querySelectorAll('.time-slot').forEach(slot => {
+                                if (!slot.classList.contains('booked')) {
+                                    slot.classList.remove('bg-amber-600', 'text-white');
+                                }
+                            });
+                            
+                            // Add selected class to clicked time slot
+                            this.classList.add('bg-amber-600', 'text-white');
+                        });
+                    }
+                    
+                    timeSlot.textContent = time;
+                    timeSlot.dataset.time = time;
+                    timeSlotsElement.appendChild(timeSlot);
+                });
+            }
+            
+            // Navigation buttons
+            prevMonthButton.addEventListener('click', function() {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                generateCalendar(currentMonth, currentYear);
+            });
+            
+            nextMonthButton.addEventListener('click', function() {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                generateCalendar(currentMonth, currentYear);
+            });
+            
+            // Confirm booking button
+            confirmBookingButton.addEventListener('click', function() {
+                const selectedDay = document.querySelector('.calendar-day.bg-amber-800');
+                const selectedTime = document.querySelector('.time-slot.bg-amber-600:not(.booked)');
+                
+                if (!selectedDay || !selectedTime) {
+                    alert('Por favor, selecione uma data e horário disponível.');
+                    return;
+                }
+                
+                if (!bookingForm.checkValidity()) {
+                    bookingForm.reportValidity();
+                    return;
+                }
+                
+                // Show booking details in modal
+                const formData = new FormData(bookingForm);
+                const bookingData = {};
+                
+                for (let [key, value] of formData.entries()) {
+                    bookingData[key] = value;
+                }
+                
+                bookingData.date = `${selectedDay.dataset.day}/${selectedDay.dataset.month + 1}/${selectedDay.dataset.year}`;
+                bookingData.time = selectedTime.dataset.time;
+                
+                bookingDetailsElement.innerHTML = `
+                    <p><strong>Nome:</strong> ${bookingData.name}</p>
+                    <p><strong>Telefone:</strong> ${bookingData.phone}</p>
+                    <p><strong>Email:</strong> ${bookingData.email}</p>
+                    <p><strong>Serviço:</strong> ${bookingData.service}</p>
+                    <p><strong>Barbeiro:</strong> ${bookingData.barber || 'Qualquer barbeiro'}</p>
+                    <p><strong>Data:</strong> ${bookingData.date}</p>
+                    <p><strong>Horário:</strong> ${bookingData.time}</p>
+                    ${bookingData.notes ? `<p><strong>Observações:</strong> ${bookingData.notes}</p>` : ''}
+                `;
+                
+                bookingModal.classList.remove('hidden');
+            });
+            
+            // Modal buttons
+            closeModalButton.addEventListener('click', function() {
+                bookingModal.classList.add('hidden');
+            });
+            
+            cancelBookingButton.addEventListener('click', function() {
+                bookingModal.classList.add('hidden');
+            });
+            
+            confirmFinalBookingButton.addEventListener('click', function() {
+                // In a real app, this would send the booking to a server
+                alert('Agendamento confirmado com sucesso! Entraremos em contato para confirmar.');
+                bookingModal.classList.add('hidden');
+                bookingForm.reset();
+                
+                // Reset calendar selections
+                document.querySelectorAll('.calendar-day.bg-amber-800').forEach(day => {
+                    day.classList.remove('bg-amber-800', 'text-white');
+                });
+                
+                document.querySelectorAll('.time-slot.bg-amber-600').forEach(slot => {
+                    slot.classList.remove('bg-amber-600', 'text-white');
+                });
+            });
+            
+            // Close modal when clicking outside
+            bookingModal.addEventListener('click', function(e) {
+                if (e.target === bookingModal) {
+                    bookingModal.classList.add('hidden');
+                }
+            });
+            
+            // Initialize calendar
+            generateCalendar(currentDate.getMonth(), currentDate.getFullYear());
+        });
+    </script>
+</body>
+</html>
